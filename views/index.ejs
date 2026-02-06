@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+<h2>All Posts</h2>
+
+<form action="/" method="GET" class="search-form">
+  <input 
+    type="text" 
+    name="q" 
+    placeholder="Search posts..." 
+    value="<%= query || '' %>">
+  <button type="submit">Search</button>
+</form>
+
+<% if (posts.length === 0 && query) { %>
+  <p>Post not found for "<%= query %>"</p>
+<% } %>
+
+
+<% if(posts.length === 0){ %>
+  <p>No posts yet!</p>
+<% } else { %>
+  <ul>
+    <% posts.forEach(post => { %>
+      <li><a href="/post/<%= post.id %>"><%= post.title %></a></li>
+    <% }) %>
+  </ul>
+<% } %>
+<hr>
+
+<ul>
+
+  <% posts.forEach(post => { %>
+    <li>
+      <a href="/post/<%= post.id %>"><strong><%= post.title %></strong></a>
+      <p><%= post.content %></p>
+      
+      <% if (post.tags && post.tags.length > 0) { %>
+        <div class="post-tags">
+          <strong>Tags:</strong>
+          <% post.tags.forEach(tag => { %>
+            <a href="/tag/<%= tag %>" class="tag-badge"><%= tag %></a>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <a href="/edit/<%= post.id %>">Edit</a>
+
+      <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+        <button type="submit" class="delete">Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

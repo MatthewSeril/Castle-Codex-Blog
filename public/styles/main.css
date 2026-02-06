@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #8d6e63;
+    --secondary-color: #5d4037;
+    --background-color: #f4e4bc;
+    --text-color: #3e2723;
+    --nav-background: #a1887f;
+    --li-background: #efebe9;
+    --white: #fff;
+    --main-background: rgba(255, 255, 255, 0.8);
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+body.dark {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: rgba(30, 30, 30, 0.95);
+  --nav-bg: #1f1f1f;
+  --header-bg: #1a1a1a;
+  --border-color: #444;
+  --button-bg: #333;
+  --button-hover: #555;
+}
+
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--border-color);
+  color: var(--text-color);
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: 'Cinzel', serif;
+}
+
+.theme-toggle:hover {
+  background-color: var(--button-bg);
+  color: white;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #efebe9;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tag-checkbox input {
+  accent-color: #8d6e63;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text fill="%233e2723" font-size="20" y="50%">📜</text></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.logo{
+    height: 70px;
+    margin-right: 20px;
+    border-radius: 80px;
+    margin-right: 40px; 
+
+}
+
+header {
+    background-color: var(--primary-color);
+    padding: 10px;
+    text-align: center;
+    border-bottom: 2px solid var(--secondary-color);
+    position: relative;
+}
+
+.site-title {
+    position: absolute;
+    left: 20px;
+    top: 0px;
+    margin: 0;
+    font-size: 2em;
+    color: var(--secondary-color);
+    margin-top: 12px;
+    
+}
+
+nav {
+    background-color: var(--nav-background);
+    overflow: hidden;
+    height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 20px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+nav a:hover {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+.delete {
+    margin-left: 20px;
+    
+}
+
+main {
+    max-height: 0;
+    overflow: hidden;
+    animation: unroll 2s ease-in-out forwards;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--main-background);
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--shadow);
+}
+
+@keyframes unroll {
+    0% {
+        max-height: 0;
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+    100% {
+        max-height: 2000px;
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+}
+
+h2 {
+    text-align: center;
+    color: var(--secondary-color);
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.foots{
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+}
+
+li {
+    background-color: var(--li-background);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 5px solid var(--primary-color);
+    text-align: left;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+    font-family: 'Cinzel', serif;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.cancel-button, .backtoHome {
+    background-color: var(--primary-color);
+    border-radius: 5px;
+    padding: 10px 20px;
+    color: var(--white);
+    margin-top: 20px;
+}
+
+.cancel-button:hover, .backtoHome:hover {
+    background-color: var(--secondary-color);
+    text-decoration: none;
+}
+
+
+button:hover {
+    background-color: var(--secondary-color);
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 1px solid var(--primary-color);
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .site-title {
+        position: static;
+        font-size: 1.5em;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    main {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    input, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    li {
+        padding: 10px;
+    }
+
+    a {
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 1.3em;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .site-title {
+        font-size: 1.2em;
+    }
+
+    main {
+        margin: 5px;
+        padding: 5px;
+    }
+
+    input, textarea {
+        padding: 8px;
+    }
+
+    button {
+        padding: 10px;
+    }
+}

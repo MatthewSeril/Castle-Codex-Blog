@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<h1>Create a New Post</h1>
+
+<form action="/create" method="POST">
+    <label>Title</label>
+    <input type="text" name="title" placeholder="Title" required><br><br>
+    
+    <label>Content</label>
+    <textarea name="content" placeholder="Content" rows="5" required></textarea><br><br>
+    
+    <label>Tags</label>
+    <div class="tag-list">
+      <% tags.forEach(tag => { %>
+        <label class="tag-checkbox">
+          <input type="checkbox" name="tags" value="<%= tag %>">
+          <%= tag %>
+        </label>
+      <% }) %>
+    </div>
+
+    
+    <button type="submit">Create Post</button>
+    <a href="/">Cancel</a>
+</form>
+<%- include('partials/footer') %>

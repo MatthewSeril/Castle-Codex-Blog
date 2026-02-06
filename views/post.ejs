@@ -1,0 +1,23 @@
+<%- include('partials/header.ejs') %>
+
+<h1><strong><%= post.title %></strong></h1>
+<p><%= post.content %></p>
+
+<% if (post.tags && post.tags.length > 0) { %>
+  <div class="post-tags">
+    <strong>Tags:</strong>
+    <% post.tags.forEach(tag => { %>
+      <a href="/tag/<%= tag %>" class="tag-badge"><%= tag %></a>
+    <% }) %>
+  </div>
+<% } %>
+
+<div class="button-group">
+  <a href="/" class="backtoHome">Back to Home</a>
+
+  <form action="/delete/<%= post.id %>" method="POST">
+    <button type="submit">Delete Post</button>
+  </form>
+</div>
+
+<%- include('partials/footer.ejs') %>
