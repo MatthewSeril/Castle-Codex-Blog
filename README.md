@@ -1,11 +1,11 @@
-# Castle Codex 🏰
+# Castle Codex 
 
 Castle Codex is a full-stack blog web application that allows users to create, read, update, and delete blog posts.  
 The project demonstrates complete CRUD functionality and follows clean architectural structure.
 
 ---
 
-## ✨ Features
+## Features
 
 - Create new blog posts
 - Read and view all posts
@@ -16,7 +16,7 @@ The project demonstrates complete CRUD functionality and follows clean architect
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - Frontend: HTML, CSS, JavaScript
 - Backend: Node.js, Express
